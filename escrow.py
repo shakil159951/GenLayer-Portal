@@ -1,13 +1,18 @@
-# GenLayer Simple Escrow Intelligent Contract
+# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
 
-A lightweight Intelligent Contract built for GenLayer that facilitates secure peer-to-peer transactions with an arbiter option.
+from genlayer import *
 
-## Features
-- **Escrow Mechanism:** Securely holds funds until delivery is confirmed.
-- **Arbiter Intervention:** Allows a neutral party to resolve disputes by releasing funds or issuing refunds.
-- **State Management:** Tracks contract status (`Pending`, `Completed`, `Refunded`).
 
-## How to Deploy
-1. Load `escrow.py` into the GenLayer CLI / Studio.
-2. Initialize with `seller` and `arbiter` addresses.
-3. Call `confirm_delivery()` to release funds or `refund_buyer()` to revert.
+class TestContract(gl.Contract):
+    value: str
+
+    def __init__(self, initial_value: str):
+        self.value = initial_value
+
+    @gl.public.view
+    def get_value(self) -> str:
+        return self.value
+
+    @gl.public.write
+    def set_value(self, new_value: str) -> None:
+        self.value = new_value
